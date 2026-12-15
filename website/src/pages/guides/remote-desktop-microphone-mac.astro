@@ -1,16 +1,17 @@
 ---
 import Article from "../../layouts/Article.astro";
-import { brew, download, os } from "../../site";
+import { brew, download, os, browserSupport } from "../../site";
 import { en } from "../../i18n/en";
 const steps = en.howTo.steps;
 ---
 
 <Article
-  title="How to use your local microphone on a remote Mac"
-  description="Remote desktop to a Mac often leaves it without your voice. Three ways to forward your local microphone to a remote Mac, and how to set up the simplest one."
-  lead="You are controlling a Mac from another computer and want apps on that Mac to hear the microphone in front of you. Here is why that often doesn't work, and three ways to fix it."
+  title="Remote desktop microphone on a Mac: 3 ways"
+  description="Remote desktop to a Mac often leaves it without your microphone. Which remote desktop apps pass the microphone through to a Mac, and three ways to fix it."
+  heading="Remote desktop microphone on a Mac: how to use your local mic on a remote Mac"
+  lead="You are controlling a Mac from another computer and want apps on that Mac to hear the microphone in front of you. Here is why a remote desktop microphone often doesn't work on a Mac, and three ways to fix it."
 >
-  <h2 id="why">Why the remote Mac can't hear you</h2>
+  <h2 id="why">Why the remote desktop microphone doesn't reach the Mac</h2>
   <p>
     A remote desktop session carries the remote screen to you, and your keyboard and mouse to the remote Mac.
     Your microphone is a separate matter. VNC, the protocol behind many Mac remote desktop tools, has no
@@ -21,7 +22,23 @@ const steps = en.howTo.steps;
     microphone. A Mac mini, Mac Studio or Mac Pro has none, and a MacBook in another room hears that room, not you.
   </p>
 
-  <h2 id="options">Three ways to forward your microphone</h2>
+  <h2 id="apps">Which remote desktop apps forward your microphone to a Mac?</h2>
+  <p>
+    Only a few do. Microphone passthrough is far less common than sound in the other direction, and it often
+    depends on the plan you pay for or on what the remote computer runs. As of December 2026:
+  </p>
+  <ul>
+    <li><strong>Jump Desktop:</strong> yes, on Fluid connections from a Mac to a Mac. Your voice arrives on a "Jump Desktop Microphone" device (<a href="https://changelog.jumpdesktop.com/microphone-forwarding-for-fluid-4CTeHS">Jump Desktop changelog</a>).</li>
+    <li><strong>Splashtop:</strong> yes, as Microphone Passthrough to a Mac or Windows computer, on the Enterprise and Business Access Performance plans (<a href="https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/360055835272">Splashtop support</a>).</li>
+    <li><strong>Parsec:</strong> not to a Mac. Its microphone passthrough needs a Windows host (<a href="https://support.parsec.app/hc/en-us/articles/32380350695956-Use-your-Microphone-with-Parsec">Parsec support</a>).</li>
+    <li><strong>VNC-based tools:</strong> no. The protocol has nothing to carry a remote desktop microphone.</li>
+  </ul>
+  <p>
+    If your app isn't on the "yes" list, or you switch between several, you need a remote desktop microphone
+    that works on its own, next to whatever app shows you the screen.
+  </p>
+
+  <h2 id="options">Three ways to get a remote desktop microphone on a Mac</h2>
   <div class="table-scroll" role="region" aria-labelledby="options" tabindex="0">
     <table class="compare plain">
       <thead>
@@ -30,39 +47,40 @@ const steps = en.howTo.steps;
       <tbody>
         <tr>
           <th scope="row">Your remote desktop app's own microphone forwarding</th>
-          <td>Nothing extra, if your app has it (Jump Desktop does, for example)</td>
+          <td>Nothing extra, if <a href="#apps">your app has it</a></td>
           <td>You always use that one app</td>
           <td>Works only inside that app's sessions. Many apps don't have it.</td>
         </tr>
         <tr>
           <th scope="row"><a href="/compare/sonobus-blackhole/">SonoBus + BlackHole</a></th>
           <td>SonoBus on both computers, BlackHole on the remote Mac</td>
-          <td>You need stereo or music quality, or the sending computer isn't a Mac</td>
+          <td>You need stereo or music quality, or the receiving computer isn't a Mac</td>
           <td>Manual routing and reconnecting, no encryption, and possible echo in remote desktop</td>
         </tr>
         <tr>
           <th scope="row"><a href="/">Telemic</a></th>
-          <td>One app on both Macs</td>
+          <td>The Mac app on the remote Mac; the Mac app or any supported browser (<code>send.telemic.app</code>) on your side</td>
           <td>You want a microphone for calls and dictation that works with any remote desktop app, or without one</td>
-          <td>Both computers must be Macs ({os}). Voice quality, mono.</td>
+          <td>The receiver must be a Mac ({os}). Voice quality, mono. iPhone browsers pause when the screen locks.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h2 id="telemic">Set up Telemic</h2>
+  <h2 id="telemic">Set up Telemic as your remote desktop microphone</h2>
   <p>
-    Telemic is separate from your remote desktop app. It sends your microphone straight to the remote Mac,
-    where a virtual microphone called Telemic appears. You need no BlackHole and no audio routing.
+    Telemic is separate from your remote desktop app. It sends your microphone straight to the remote Mac over
+    encrypted WebTransport/QUIC, where a virtual microphone called Telemic appears. You need no BlackHole and no audio routing.
   </p>
-  <p>Install it on both Macs with <a href={download}>the download</a> or Homebrew:</p>
+  <p>Install it on the remote Mac (and on a sending Mac, if you send from one) with <a href={download}>the download</a> or Homebrew:</p>
   <pre><code>{brew}</code></pre>
   <ol>
     {steps.map(({ title, text }) => <li><strong>{title}.</strong> {text}</li>)}
   </ol>
   <p>
     If the remote Mac has no screen of its own, do its steps through your remote desktop session.
-    You click Allow only once per sender; after that it connects by itself.
+    Browser senders work in {browserSupport} with nothing installed on the sending device.
+    A sender paired by QR code or link connects right away, and reconnects by itself after that.
   </p>
 
   <h2 id="choose">Choose the Telemic microphone</h2>
@@ -74,17 +92,22 @@ const steps = en.howTo.steps;
 
   <h2 id="network">Which network to use</h2>
   <ul>
-    <li><strong>Same Wi-Fi or Ethernet:</strong> nothing to set up. The sender finds the receiver by itself.</li>
-    <li><strong>Different networks:</strong> put both Macs on <a href="https://tailscale.com">Tailscale</a>. Telemic finds the Macs in your tailnet, and the receiver can be set to accept only tailnet devices.</li>
-    <li><strong>Not found?</strong> Type the receiver's address into the sender. The receiver shows it, ready to copy.</li>
+    <li><strong>Same Wi-Fi or Ethernet:</strong> nothing to set up. Scan the QR code from a browser, or paste the receiver's pairing link into the Mac app.</li>
+    <li><strong>Different networks:</strong> put both devices on <a href="https://tailscale.com">Tailscale</a>, or use any address the sender can reach. Telemic connects directly, with no relay.</li>
+    <li><strong>Not found?</strong> Scan the receiver's QR code, open its pairing link, or type its address into the sender.</li>
   </ul>
 
   <h2 id="trouble">If it doesn't work</h2>
   <ul>
     <li><strong>No Telemic microphone on the remote Mac:</strong> open Telemic there and click Install driver. It asks for an administrator password.</li>
-    <li><strong>The sender says it is waiting:</strong> click Allow in Telemic on the remote Mac.</li>
+    <li><strong>The sender says it is waiting:</strong> click Allow in Telemic on the remote Mac, or pair with its QR code.</li>
+    <li><strong>The browser can't connect to a local address:</strong> allow local network access if the browser asks for it.</li>
+    <li><strong>An iPhone stops sending:</strong> iPhone browsers pause the microphone when the screen locks or the browser goes to the background. Keep it open while you speak.</li>
     <li><strong>The app hears nothing:</strong> check that the app uses the Telemic microphone, and that the mic is turned on in the sender.</li>
     <li><strong>You hear yourself:</strong> turn off microphone or "remote call" features in your remote desktop app, so only Telemic carries your voice.</li>
   </ul>
-  <p>For the technical details, see <a href="/how-it-works/">how Telemic works</a>.</p>
+  <p>
+    That is the whole setup: the remote desktop app keeps doing screen, keyboard and mouse, and Telemic is the
+    remote desktop microphone. For the technical details, see <a href="/how-it-works/">how Telemic works</a>.
+  </p>
 </Article>

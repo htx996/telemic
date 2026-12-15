@@ -6,7 +6,7 @@ export const zh: SiteCopy = {
   ogLocale: "zh_CN",
   title: "Telemic：把任何浏览器或 Mac 变成远程 Mac 的麦克风",
   description:
-    "免费开源的 macOS 远程麦克风工具。支持通过浏览器（iPhone、Android、Windows、Mac）或 macOS 客户端，经由 Tailscale 或局域网将麦克风直连到远程 Mac。内置虚拟麦克风驱动，无需 BlackHole。",
+    "免费开源的 Mac 远程麦克风工具。用任意浏览器（iPhone、Android、Windows、Linux）或 Mac 客户端，通过 Tailscale 或局域网把麦克风直连到远程 Mac，无需 BlackHole。",
   summary:
     "Telemic 是一款免费开源的 macOS 应用，可通过 Tailscale 或局域网把任意浏览器或另一台 Mac 的麦克风变成远程 Mac 的虚拟麦克风。内置 Core Audio 驱动，无需安装 BlackHole，也无需手动配置音频路由。",
   nav: {
@@ -29,11 +29,12 @@ export const zh: SiteCopy = {
     copiedBrew: "已复制",
     finePrint: "免费开源（MIT）· 接收端需 macOS 26 及以上（Apple Silicon / Intel）",
     flowAriaLabel:
-      "从 macOS、Windows、iPhone 或 Android 经由 Tailscale 或局域网发送麦克风到运行 Telemic 的 Mac。",
+      "从 macOS、Windows、Linux、iPhone 或 Android 经由 Tailscale 或局域网发送麦克风到运行 Telemic 的 Mac。",
     sendTitle: "发送端",
     sendPlatforms: [
       { device: "macOS", method: "原生 App 或浏览器" },
       { device: "Windows", method: "浏览器" },
+      { device: "Linux", method: "浏览器" },
       { device: "iPhone", method: "浏览器*", note: "需保持亮屏解锁" },
       { device: "Android", method: "浏览器" },
     ],
@@ -50,10 +51,10 @@ export const zh: SiteCopy = {
     items: [
       {
         icon: "screen",
-        title: "远程桌面办公",
+        title: "远程桌面麦克风",
         text: "Screen Sharing、VNC、Moonlight、RustDesk、Parsec 往往不回传麦克风。Telemic 独立运行在旁，直接给远程 Mac 提供无回声麦克风。",
         linkHref: "/guides/remote-desktop-microphone-mac/",
-        linkLabel: "远程桌面指南（英文）",
+        linkLabel: "远程桌面麦克风指南（英文）",
       },
       {
         icon: "macmini",
@@ -63,7 +64,7 @@ export const zh: SiteCopy = {
       {
         icon: "globe",
         title: "任意设备，跨 Tailnet 直连",
-        text: "无论是 Windows、iPhone、Android 还是另一台 Mac，只要在同一个 Tailnet 或局域网，扫码就能说话，发送端零安装。",
+        text: "无论是 Windows、Linux、iPhone、Android 还是另一台 Mac，只要在同一个 Tailnet 或局域网，扫码就能说话，发送端零安装。",
       },
     ],
   },
@@ -77,11 +78,11 @@ export const zh: SiteCopy = {
       },
       {
         title: "通过 Tailnet 或局域网配对",
-        text: "用手机或电脑浏览器扫描二维码或打开配对链接（send.telemic.app），或在另一台 Mac 的 Telemic 应用里直接选择接收端。",
+        text: "用手机或电脑浏览器扫描接收端的二维码（send.telemic.app），或把配对链接粘贴到另一台 Mac 的 Telemic 里。",
       },
       {
         title: "选择 “Telemic” 作为麦克风",
-        text: "在接收端点击允许（Allow），然后在 Zoom、Google Meet、Teams、Discord、FaceTime 或系统听写中选择 Telemic 即可。",
+        text: "在 Zoom、Google Meet、Teams、Discord、FaceTime 或系统听写中选择 Telemic 即可。",
       },
     ],
   },
@@ -104,12 +105,12 @@ export const zh: SiteCopy = {
       },
       {
         label: "发送端支持",
-        telemic: "macOS 原生 App 或任意现代浏览器（Windows、Android、iPhone*）",
+        telemic: "macOS 原生 App 或任意现代浏览器（Windows、Linux、Android、iPhone*）",
         other: "每台发送设备都需要安装原生应用",
       },
       {
-        label: "发现与配对",
-        telemic: "扫码、复制配对链接，或 Tailnet / 局域网自动发现",
+        label: "配对",
+        telemic: "扫码或粘贴配对链接，Tailnet 和局域网都行",
         other: "手动输入群组名，或填写 IP 与端口",
       },
       {
@@ -124,7 +125,7 @@ export const zh: SiteCopy = {
       },
       {
         label: "加密与授权",
-        telemic: "TLS 1.3 端到端加密并固定证书指纹；新发送端需接收端手动允许",
+        telemic: "TLS 1.3 端到端加密并固定证书指纹；只有配对过的设备才能发送",
         other: "点对点音频不加密",
       },
     ],
@@ -142,7 +143,7 @@ export const zh: SiteCopy = {
         a: "不需要。Telemic 在接收端自带并一键安装 Core Audio 虚拟麦克风驱动，不需要配置任何路由，所有应用直接看到名为 Telemic 的麦克风。",
       },
       {
-        q: "支持从 iPhone、Android 或 Windows 发送吗？",
+        q: "支持从 iPhone、Android、Windows 或 Linux 发送吗？",
         a: "支持。直接用浏览器扫描接收端二维码或打开配对链接（send.telemic.app）即可发送，发送端无需安装任何软件。注意 iPhone 浏览器在锁屏后会暂停麦克风采集，使用时需保持屏幕解锁亮屏。",
       },
       {
@@ -151,7 +152,7 @@ export const zh: SiteCopy = {
       },
       {
         q: "延迟和隐私怎么样？",
-        a: "音频以 48 kHz Opus 通过加密的 QUIC/TLS 1.3（带证书指纹固定）在你的设备间直连传输，不经过任何第三方服务器。延迟通常在 30–100 ms 左右，且新发送端必须经接收端点击允许后才会出声。",
+        a: "音频以 48 kHz Opus 通过加密的 QUIC/TLS 1.3（带证书指纹固定）在你的设备间直连传输，不经过任何第三方服务器。延迟通常在 30–100 ms 左右，且只有用接收端二维码或配对链接配对过的设备才能发送。",
       },
       {
         q: "是否免费？对 Mac 系统有什么要求？",
@@ -164,8 +165,8 @@ export const zh: SiteCopy = {
     items: [
       {
         path: "/guides/remote-desktop-microphone-mac/",
-        title: "在远程 Mac 上使用本地麦克风",
-        text: "为什么远程桌面常常没有麦克风声音，以及几种实用解决方式。",
+        title: "Mac 远程桌面麦克风",
+        text: "为什么远程桌面常常没有麦克风声音，哪些远程桌面软件能转发麦克风，以及几种实用解决方式。",
       },
       {
         path: "/compare/sonobus-blackhole/",

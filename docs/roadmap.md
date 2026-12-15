@@ -2,7 +2,7 @@
 
 Scope boundary between **1.0** and later releases.
 
-## 1.0 (in progress)
+## 1.0
 
 - **Shared Rust core (`core/`)**: Protocol v2 over WebTransport/QUIC, single-layer adaptive jitter buffer + Opus + clock-drift correction, device allowlist, C FFI.
 - **macOS client (`clients/macos`)**: menu bar app backed by `core/`, QR pairing for browser/phone senders, reduced driver prebuffer, 0.8 settings migration, version bump to `1.0.0`.

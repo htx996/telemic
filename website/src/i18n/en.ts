@@ -5,9 +5,9 @@ export const en: SiteCopy = {
   locale: "en",
   htmlLang: "en",
   ogLocale: "en_US",
-  title: "Telemic: Use any browser or Mac as a microphone on a remote Mac",
+  title: "Telemic: Any browser or Mac as a microphone for a remote Mac",
   description:
-    "Free, open-source remote microphone for macOS. Send your mic from a browser (iPhone, Android, Windows, Mac) or the macOS app over Tailscale or LAN. Bundled virtual mic driver, no BlackHole needed.",
+    "Free, open-source remote microphone for Mac. Send your mic from any browser (iPhone, Android, Windows, Linux) or the Mac app over Tailscale or LAN. No BlackHole.",
   summary:
     "Telemic is a free, open-source macOS app that turns a browser or another Mac into a virtual microphone on a remote Mac over Tailscale or your local network. It bundles its own Core Audio driver, so no BlackHole or audio routing is needed.",
   nav: {
@@ -30,11 +30,12 @@ export const en: SiteCopy = {
     copiedBrew: "Copied",
     finePrint: `Free & open source (MIT) · Receiver requires ${os} (Apple silicon or Intel)`,
     flowAriaLabel:
-      "Send from macOS, Windows, iPhone, or Android over Tailscale or LAN to a receiving Mac running Telemic.",
+      "Send from macOS, Windows, Linux, iPhone, or Android over Tailscale or LAN to a receiving Mac running Telemic.",
     sendTitle: "Send",
     sendPlatforms: [
       { device: "macOS", method: "Native app or browser" },
       { device: "Windows", method: "Browser" },
+      { device: "Linux", method: "Browser" },
       { device: "iPhone", method: "Browser*", note: "must stay unlocked" },
       { device: "Android", method: "Browser" },
     ],
@@ -51,10 +52,10 @@ export const en: SiteCopy = {
     items: [
       {
         icon: "screen",
-        title: "Remote desktop sessions",
+        title: "A remote desktop microphone",
         text: "Screen Sharing, VNC, Moonlight, RustDesk, and Parsec often leave the remote Mac without your mic. Telemic runs alongside any remote desktop app with zero echo.",
         linkHref: "/guides/remote-desktop-microphone-mac/",
-        linkLabel: "Remote desktop guide",
+        linkLabel: "Remote desktop microphone guide",
       },
       {
         icon: "macmini",
@@ -64,7 +65,7 @@ export const en: SiteCopy = {
       {
         icon: "globe",
         title: "Any device, across your Tailnet",
-        text: "Send from Windows, iPhone, Android, or another Mac over Tailscale or LAN. Pair by scanning a QR code — no software to install on the sender.",
+        text: "Send from Windows, Linux, iPhone, Android, or another Mac over Tailscale or LAN. Pair by scanning a QR code — no software to install on the sender.",
       },
     ],
   },
@@ -78,11 +79,11 @@ export const en: SiteCopy = {
       },
       {
         title: "Pair with a sender",
-        text: "Over Tailscale or LAN, scan the QR code or open the pairing link in any modern browser (send.telemic.app), or pick the Mac in the Telemic macOS app.",
+        text: "Over Tailscale or LAN, scan the receiver's QR code with any modern browser (send.telemic.app), or paste its pairing link into Telemic on another Mac.",
       },
       {
         title: "Select \"Telemic\" as microphone",
-        text: "Click Allow on the receiving Mac, then pick Telemic as your input device in Zoom, Google Meet, Teams, Discord, FaceTime, or Dictation.",
+        text: "Pick Telemic as your input device in Zoom, Google Meet, Teams, Discord, FaceTime, or Dictation.",
       },
     ],
   },
@@ -105,12 +106,12 @@ export const en: SiteCopy = {
       },
       {
         label: "Senders",
-        telemic: "macOS app or any modern browser (Windows, Android, iPhone*)",
+        telemic: "macOS app or any modern browser (Windows, Linux, Android, iPhone*)",
         other: "Native app installed on each sending device",
       },
       {
-        label: "Pairing & discovery",
-        telemic: "QR code, pairing link, or automatic Tailnet / LAN discovery",
+        label: "Pairing",
+        telemic: "Scan a QR code or paste a pairing link, over Tailnet or LAN",
         other: "Group name, or manual IP address and port",
       },
       {
@@ -125,7 +126,7 @@ export const en: SiteCopy = {
       },
       {
         label: "Encryption & approval",
-        telemic: "End-to-end encrypted (TLS 1.3 with cert pinning); receiver approves each sender",
+        telemic: "End-to-end encrypted (TLS 1.3 with cert pinning); only devices you pair can send",
         other: "Unencrypted peer audio",
       },
     ],
@@ -143,7 +144,7 @@ export const en: SiteCopy = {
         a: "No. Telemic bundles and installs its own Core Audio virtual microphone driver on the receiving Mac. There is nothing to route: apps simply see a microphone called Telemic.",
       },
       {
-        q: "Can I send my microphone from iPhone, Android, or Windows?",
+        q: "Can I send my microphone from iPhone, Android, Windows, or Linux?",
         a: "Yes. Open send.telemic.app by scanning the receiver's QR code or pasting the pairing link in any modern browser — no app install required. On iPhone, the browser must stay open and the screen unlocked while sending because iOS pauses browser mic capture when locked.",
       },
       {
@@ -152,7 +153,7 @@ export const en: SiteCopy = {
       },
       {
         q: "How is the latency and privacy?",
-        a: "Audio streams directly between your devices as 48 kHz Opus over encrypted QUIC/TLS 1.3 with certificate pinning — nothing is relayed through a third-party server. Typical latency is around 30–100 ms depending on the network, and a new sender is never heard until you click Allow on the receiving Mac.",
+        a: "Audio streams directly between your devices as 48 kHz Opus over encrypted QUIC/TLS 1.3 with certificate pinning — nothing is relayed through a third-party server. Typical latency is around 30–100 ms depending on the network, and only devices paired with the receiver's QR code or link can send to it.",
       },
       {
         q: "Is Telemic free, and what Mac do I need?",
@@ -165,8 +166,8 @@ export const en: SiteCopy = {
     items: [
       {
         path: "/guides/remote-desktop-microphone-mac/",
-        title: "Use your local microphone on a remote Mac",
-        text: "Why remote desktop leaves the remote Mac without your voice, and the practical ways to fix it.",
+        title: "Remote desktop microphone on a Mac",
+        text: "Why remote desktop leaves the remote Mac without your microphone, which apps pass it through, and the practical ways to fix it.",
       },
       {
         path: "/compare/sonobus-blackhole/",

@@ -12,13 +12,15 @@ export const brew = "brew install --cask peakviber/tap/telemic";
 export const os = "macOS 26 or later";
 export const platforms = `${os}, Apple silicon or Intel`;
 export const downloadLabel = "Download for macOS";
+// Browsers that can send through send.telemic.app (WebTransport with serverCertificateHashes).
+export const browserSupport = "Chrome, Edge, Firefox and Safari 26.4+ (including iPhone)";
 
 // Other pages, linked from the landing page, footer, and /llms.txt.
 export const pages = [
   {
     path: "/guides/remote-desktop-microphone-mac/",
-    title: "How to use your local microphone on a remote Mac",
-    text: "Why remote desktop often leaves the remote Mac without your voice, and practical ways to fix it.",
+    title: "Remote desktop microphone on a Mac",
+    text: "Why remote desktop often leaves the remote Mac without your microphone, which apps pass it through, and practical ways to fix it.",
   },
   {
     path: "/compare/sonobus-blackhole/",
