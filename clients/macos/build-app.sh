@@ -40,6 +40,7 @@ cp -R "$OUT/Telemic.driver" "$APP/Contents/Resources/Telemic.driver"
 cp -R App/Resources/*.lproj "$APP/Contents/Resources/"
 cp App/Resources/AppIcon.icns "$APP/Contents/Resources/"
 cp -R App/Resources/MenuBar "$APP/Contents/Resources/MenuBar"
+cp -R App/Resources/Platforms "$APP/Contents/Resources/Platforms"
 mkdir -p "$APP/Contents/Frameworks"
 cp -R Vendor/Sparkle/Sparkle.framework "$APP/Contents/Frameworks/"
 

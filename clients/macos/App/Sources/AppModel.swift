@@ -6,6 +6,9 @@ import SwiftUI
 
 enum Role: String { case send, receive }
 
+/// The two controls on the Send page that open the send.telemic.app QR popover.
+enum BrowserSendQRAnchor { case notice, footer }
+
 /// Meters and stats that change ~10x a second, kept apart from the rest of the state so
 /// only views that read these redraw on every tick.
 @MainActor @Observable
@@ -34,6 +37,9 @@ final class AppModel {
     var showQR = false
     var selectedPairingAddr: String?
     var v2NoticePending = ProtocolV2Migration.noticePending
+    var browserSendNoticeDismissed = UserDefaults.standard.bool(forKey: "browserSendNoticeDismissed")
+    /// Which control the send.telemic.app QR popover is open from, if any.
+    var browserSendQR: BrowserSendQRAnchor?
     private(set) var hearingAudio = false
 
     let live = LiveStore()
@@ -66,6 +72,19 @@ final class AppModel {
     func dismissV2Notice() {
         v2NoticePending = false
         ProtocolV2Migration.dismissNotice()
+    }
+
+    func dismissBrowserSendNotice() {
+        browserSendQR = nil
+        browserSendNoticeDismissed = true
+        UserDefaults.standard.set(true, forKey: "browserSendNoticeDismissed")
+    }
+
+    func browserSendQRBinding(_ anchor: BrowserSendQRAnchor) -> Binding<Bool> {
+        Binding(get: { self.browserSendQR == anchor },
+                set: { on in
+                    if on { self.browserSendQR = anchor } else if self.browserSendQR == anchor { self.browserSendQR = nil }
+                })
     }
 
     // MARK: Role
@@ -405,6 +424,8 @@ final class AppModel {
     func setPanelVisible(_ on: Bool) {
         guard on != panelVisible else { return }
         panelVisible = on
+        // A popover left open would come back with the panel.
+        if !on { browserSendQR = nil }
         // The panel stays mounted while hidden, so MicRow's onAppear does not run again.
         if on, role == .send { refreshInputs() }
         receiverEngine?.setMetersWanted(on)
@@ -454,7 +475,8 @@ final class AppModel {
             k += receiver.peers.map { "\($0.id)|\($0.online)|\($0.approved)|\($0.version)" }
         case .send:
             k += [sender.target?.addr ?? "-", "\(sender.link)", sender.deniedBy ?? "-",
-                  sender.warning ?? "-", "\(sender.micDenied)", "\(manualError)", "\(sender.receiverVersion)"]
+                  sender.warning ?? "-", "\(sender.micDenied)", "\(manualError)", "\(sender.receiverVersion)",
+                  "\(browserSendNoticeDismissed)"]
             k += sender.saved.map(\.id)
         case nil:
             break
