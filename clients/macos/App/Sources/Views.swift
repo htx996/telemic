@@ -719,8 +719,9 @@ struct BrowserSendNotice: View {
                 Button {
                     model.dismissBrowserSendNotice()
                 } label: {
+                    // Flush right, so the x sits as far from the card's edge as the icons on the left.
                     Image(systemName: "xmark").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
-                        .frame(width: 16, height: 16)
+                        .frame(width: 16, height: 16, alignment: .trailing)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -748,8 +749,9 @@ struct BrowserSendButton: View {
         Button {
             model.browserSendQR = .footer
         } label: {
+            // 20 pt high, like the ⋯ menu, so the bottom row keeps its height.
             Image(systemName: "iphone").font(.system(size: 15))
-                .frame(width: 22, height: 22)
+                .frame(width: 22, height: 20)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
