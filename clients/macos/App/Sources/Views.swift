@@ -151,6 +151,11 @@ struct Footer: View {
                 .fixedSize()
             }
             Spacer()
+            // Always laid out, only hidden outside Send, so nothing in this row moves.
+            BrowserSendButton()
+                .opacity(model.role == .send ? 1 : 0)
+                .allowsHitTesting(model.role == .send)
+                .accessibilityHidden(model.role != .send)
             MoreMenu()
         }
     }
@@ -587,6 +592,7 @@ struct SenderView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if !model.browserSendNoticeDismissed { BrowserSendNotice() }
             if model.sender.target == nil {
                 ReceiverPicker()
             } else {
@@ -691,6 +697,123 @@ struct ReceiverPicker: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Sending from a browser
+
+/// New in 1.0: any device with a microphone and a modern browser can send. Shown on the Send
+/// page until closed with x; after that the phone button in the bottom row opens the same
+/// QR code.
+struct BrowserSendNotice: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                ForEach(PlatformIcon.allCases, id: \.self) { icon in
+                    Image(nsImage: icon.image).renderingMode(.template).resizable().frame(width: 16, height: 16)
+                }
+                Image(systemName: "iphone").font(.system(size: 14)).frame(width: 16, height: 16)
+                Spacer()
+                Button {
+                    model.dismissBrowserSendNotice()
+                } label: {
+                    // Flush right, so the x sits as far from the card's edge as the icons on the left.
+                    Image(systemName: "xmark").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                        .frame(width: 16, height: 16, alignment: .trailing)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help(L("关闭", "Close"))
+            }
+            .accessibilityElement(children: .contain)
+            Text(L("手机、Windows、Linux 也能当麦克风了：打开浏览器就行，不用装 App。",
+                   "Phones, Windows and Linux computers can be the microphone too. All they need is a browser."))
+                .font(.caption)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(L("显示二维码", "Show QR Code")) { model.browserSendQR = .notice }
+                .controlSize(.small)
+                .popover(isPresented: model.browserSendQRBinding(.notice), arrowEdge: .bottom) { BrowserSendPopover() }
+        }
+        .padding(8)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.06)))
+    }
+}
+
+/// The phone button in the bottom row of the Send page: the same QR code, always within reach.
+struct BrowserSendButton: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Button {
+            model.browserSendQR = .footer
+        } label: {
+            // 20 pt high, like the ⋯ menu, so the bottom row keeps its height.
+            Image(systemName: "iphone").font(.system(size: 15))
+                .frame(width: 22, height: 20)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.secondary)
+        .help(L("用手机或其他电脑的浏览器发送", "Send from a browser on a phone or another computer"))
+        .popover(isPresented: model.browserSendQRBinding(.footer), arrowEdge: .bottom) { BrowserSendPopover() }
+    }
+}
+
+/// QR code and link to send.telemic.app, the browser sender. There the phone or computer
+/// scans the receiver's pairing code.
+struct BrowserSendPopover: View {
+    private static let url = URL(string: "https://send.telemic.app/")!
+    private static let qr = QRCode.image(for: url.absoluteString)
+
+    var body: some View {
+        VStack(spacing: 10) {
+            if let qr = Self.qr {
+                Image(nsImage: qr)
+                    .interpolation(.none)
+                    .resizable()
+                    .frame(width: 160, height: 160)
+                    .padding(8)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.white))
+                    .accessibilityLabel(L("send.telemic.app 的二维码", "QR code for send.telemic.app"))
+            }
+            Text(L("用手机扫码打开 send.telemic.app，再扫接收端 Mac 上的二维码就能发送。",
+                   "Scan to open send.telemic.app on a phone, then scan the QR code on the receiving Mac to start sending."))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Link(destination: Self.url) {
+                HStack(spacing: 2) {
+                    Text(verbatim: "send.telemic.app")
+                    Image(systemName: "arrow.up.right")
+                }
+            }
+            .font(.caption)
+            .help(L("在这台 Mac 的浏览器里打开", "Open in this Mac's browser"))
+        }
+        .padding(14)
+        .frame(width: 216)
+    }
+}
+
+/// Monochrome platform marks from `Contents/Resources/Platforms`, as template images so they
+/// follow light and dark like SF Symbols. The Windows and Chrome marks are from Simple Icons
+/// (CC0); the Finder face is drawn for Telemic.
+enum PlatformIcon: String, CaseIterable {
+    case finder, windows, chrome
+
+    private static var cache: [PlatformIcon: NSImage] = [:]
+
+    var image: NSImage {
+        if let image = Self.cache[self] { return image }
+        let image = Bundle.main.url(forResource: rawValue, withExtension: "svg", subdirectory: "Platforms")
+            .flatMap(NSImage.init(contentsOf:))
+            ?? NSImage(systemSymbolName: "desktopcomputer", accessibilityDescription: nil)!
+        image.isTemplate = true
+        Self.cache[self] = image
+        return image
     }
 }
 

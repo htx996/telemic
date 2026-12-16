@@ -30,7 +30,7 @@ Or download the [DMG](https://telemic.app/download) and drag Telemic to Applicat
 1. **Receiver** (the Mac that gets the mic): open Telemic, choose **Receive**, then **Install driver**. A new microphone called **Telemic** appears.
 2. **Sender**:
    - **From any browser or phone:** scan the receiver's QR code (or open its pairing link) to launch `send.telemic.app`, then tap to start sending.
-   - **From another Mac:** open Telemic, choose **Send**, pick the receiver from **Nearby receivers** (or enter its address), and turn the mic on.
+   - **From another Mac:** on the receiver, click **Copy Link**. On the sending Mac, open Telemic, choose **Send**, paste the link, and turn the mic on.
 3. **Approve & use:** QR/link senders are approved immediately by the pairing token; unpaired native senders wait for you to click **Allow** on the receiver. Pick **Telemic** as the input in any app.
 
 ## FAQ

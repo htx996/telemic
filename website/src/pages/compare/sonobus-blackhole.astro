@@ -1,18 +1,20 @@
 ---
 import Article from "../../layouts/Article.astro";
-import { comparison, os } from "../../site";
+import { os, browserSupport } from "../../site";
+import { en } from "../../i18n/en";
+const comparison = en.compare;
 ---
 
 <Article
   title="Telemic vs. SonoBus + BlackHole"
-  description="Two ways to forward a microphone to a remote Mac: SonoBus with BlackHole, or Telemic. Both setups step by step, a feature comparison, and which one fits which job."
+  description="Two ways to forward a microphone to a remote Mac: SonoBus with BlackHole, or Telemic. Both setups step by step, a comparison, and which one fits which job."
   heading="Telemic vs. SonoBus + BlackHole for a remote microphone on macOS"
   lead="SonoBus with BlackHole is the setup most often suggested for using your local microphone on a remote Mac. Telemic was built to replace it for that one job. Here is how they differ."
 >
   <h2 id="short">The short answer</h2>
   <ul>
-    <li><strong>Choose Telemic</strong> if both computers are Macs and you want a microphone for calls, meetings or dictation on the remote one, with little setup.</li>
-    <li><strong>Choose SonoBus + BlackHole</strong> if the sending computer is not a Mac, or you need stereo or music-quality audio, or several people playing together.</li>
+    <li><strong>Choose Telemic</strong> if the receiving computer is a Mac and you want a microphone for calls, meetings or dictation — sent from another Mac or any modern browser (Windows, Linux, Android, iPhone*) — with little setup.</li>
+    <li><strong>Choose SonoBus + BlackHole</strong> if you need stereo or studio music-quality audio, or several people playing together.</li>
   </ul>
 
   <h2 id="sonobus">How SonoBus + BlackHole works</h2>
@@ -36,14 +38,14 @@ import { comparison, os } from "../../site";
 
   <h2 id="telemic">How Telemic works</h2>
   <p>
-    Telemic is one app that does only this. Its receiver hands the audio directly to its own virtual
+    Telemic is built for this one job. Its receiver hands decoded audio straight to its own virtual
     microphone, so nothing is played on the remote Mac and there is nothing to route.
   </p>
   <ol>
-    <li>Install Telemic on both Macs.</li>
-    <li>On the remote Mac, choose Receive and install the driver. A microphone called Telemic appears.</li>
-    <li>On your Mac, choose Send and pick the receiver, which is found automatically.</li>
-    <li>On the remote Mac, click Allow once, then choose Telemic as the microphone.</li>
+    <li>Install Telemic on the remote Mac, choose Receive and click Install driver. A microphone called Telemic appears.</li>
+    <li>To send from a browser or phone, scan the receiver's QR code to open <code>send.telemic.app</code> and start sending. Or, on another Mac, choose Send in Telemic and paste the receiver's pairing link.</li>
+    <li>Senders paired by QR code or link connect right away, and reconnect by themselves after that.</li>
+    <li>Choose Telemic as the microphone in any app on the remote Mac.</li>
   </ol>
 
   <h2 id="table">Side by side</h2>
@@ -58,7 +60,7 @@ import { comparison, os } from "../../site";
         ))}
         <tr><th scope="row">Virtual audio device</th><td>Built in</td><td>BlackHole, installed separately</td></tr>
         <tr><th scope="row">Audio</th><td>Voice: mono, 48 kHz, Opus</td><td>Mono, stereo or more channels; Opus or uncompressed</td></tr>
-        <tr><th scope="row">Runs on</th><td>{os}, on both computers</td><td>SonoBus: macOS, Windows, Linux, iOS, Android. BlackHole: macOS.</td></tr>
+        <tr><th scope="row">Runs on</th><td>Receiver: {os}. Sender: the Mac app, or {browserSupport} via send.telemic.app (iPhone pauses when locked).</td><td>SonoBus: macOS, Windows, Linux, iOS, Android. BlackHole: macOS.</td></tr>
         <tr><th scope="row">Price and license</th><td>Free, open source (MIT)</td><td>Free, open source (GPL-3.0)</td></tr>
       </tbody>
     </table>

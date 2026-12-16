@@ -156,9 +156,11 @@ final class MenuBarPanel: NSPanel {
             monitors.append(m)
         }
         // Clicks in our own other windows (e.g. Sparkle's updater), which the global monitor misses.
+        // A popover opened from the panel is its child window and part of it.
         if let m = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown],
                                                     handler: { [weak self] event in
-            if let self, NSApp.modalWindow == nil, let w = event.window, w !== self, w !== self.anchor?.window {
+            if let self, NSApp.modalWindow == nil, let w = event.window,
+               !self.owns(w), w !== self.anchor?.window {
                 self.dismiss()
             }
             return event
@@ -190,6 +192,16 @@ final class MenuBarPanel: NSPanel {
                 self.fitToContent()
             }
         })
+    }
+
+    /// The panel itself, or a window attached to it (a popover).
+    private func owns(_ window: NSWindow) -> Bool {
+        var w: NSWindow? = window
+        while let current = w {
+            if current === self { return true }
+            w = current.parent
+        }
+        return false
     }
 
     private func stopWatching() {
